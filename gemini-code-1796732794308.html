@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="LIFEON member and owner platform">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/lifeon-192.png">
+<link rel="apple-touch-icon" href="icons/lifeon-192.png">
+<title>LIFEON — Real Money & Withdrawable Wallet</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--line:#263752;--gold:#e8b84c;--gold2:#f7d98b;--text:#f4f7fb;--muted:#9aabc1;--green:#45c69a;--green2:#1f8a65;--red:#f07c7c;--blue:#77aef7}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b1220,#101c30 60%,#0b1220);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:980px;margin:auto;padding:18px 14px 50px}.brand{display:flex;align-items:center;gap:12px;margin:8px 0 20px}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#ffe19a,#c18a26);display:grid;place-items:center;color:#1a2230;font-size:23px;font-weight:900;box-shadow:0 8px 28px #d8a83a35}.brand h1{font-size:22px;letter-spacing:1px;margin:0}.brand p{margin:2px 0;color:var(--muted);font-size:12px}.panel{background:#121d30ed;border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 16px 40px #0003}.narrow{max-width:520px;margin:25px auto}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:800}.title{font-size:24px;margin:6px 0 4px}.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;color:#c2cee0;font-weight:650}.field input,.field select,.field textarea{width:100%;background:#0b1423;border:1px solid #30435f;color:var(--text);border-radius:11px;padding:12px;outline:none}.field textarea{min-height:76px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:750;background:linear-gradient(135deg,#f5d27e,#d9a536);color:#18202d}.btn.secondary{background:#1d2b42;color:#eaf1fb;border:1px solid #344762}.btn.danger{background:#4b252d;color:#ffd8dc;border:1px solid #77404b}.btn.good{background:#174638;color:#baf5df;border:1px solid #286c56}.btn.smallbtn{padding:7px 10px;font-size:12px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.tab{white-space:nowrap;border:1px solid #30435f;background:#142238;color:#b9c7da;padding:9px 13px;border-radius:999px;font-size:12px;font-weight:750}.tab.active{background:#e7b84d;color:#1a2230;border-color:#e7b84d}.stat{background:#0d1728;border:1px solid #263752;border-radius:14px;padding:14px}.stat b{display:block;font-size:23px;margin-top:5px}.stat span{font-size:11px;color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.item{background:#0d1728;border:1px solid #263752;border-radius:13px;padding:13px;margin:9px 0}.pill{display:inline-block;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:800;background:#26364d;color:#d9e5f5}.pill.pending{background:#4b3b1c;color:#ffe4a4}.pill.active,.pill.approved,.pill.sent{background:#174638;color:#aef2d5}.pill.rejected,.pill.paused{background:#4b252d;color:#ffd3d8}.hidden{display:none!important}.notice{border-left:3px solid var(--gold);background:#2d281b;color:#f7e7bd;padding:12px;border-radius:9px;font-size:12px;line-height:1.5}.dangertext{color:#ffb4b4}.success{color:#9aebc8}.membername{font-weight:800}.hr{border:0;border-top:1px solid var(--line);margin:15px 0}.footer{text-align:center;color:#7587a1;font-size:11px;margin:25px 0}.empty{text-align:center;color:var(--muted);padding:22px 10px;font-size:13px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#f5d27e;color:#1a2230;padding:11px 16px;border-radius:12px;font-weight:750;box-shadow:0 8px 30px #0008;z-index:20;max-width:90%;text-align:center}.linkbox{background:#0b1423;border:1px dashed #526782;border-radius:10px;padding:10px;word-break:break-all;font-size:12px;color:#e9d39b;cursor:pointer}.photo-thumb{max-width:220px;max-height:180px;width:100%;object-fit:cover;border-radius:10px;border:1px solid #30435f;margin-top:8px;display:block}
+.wallet-card{background:linear-gradient(135deg,#0f2a24 0%,#102036 55%,#1b2638 100%);border:1px solid #2e6f5b;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 12px 32px #0005;position:relative;overflow:hidden}
+.wallet-card::after{content:"AR";position:absolute;right:16px;bottom:-10px;font-size:74px;font-weight:900;color:#45c69a12;pointer-events:none;letter-spacing:2px}
+.wallet-badge{display:inline-flex;align-items:center;gap:6px;background:#153e32;border:1px solid #2c7a62;color:#a8f5d6;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.4px}
+.wallet-dot{width:7px;height:7px;border-radius:50%;background:#45c69a;box-shadow:0 0 8px #45c69a}
+.wallet-amount{font-size:32px;font-weight:900;letter-spacing:-.5px;color:#ffffff;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.wallet-amount span{color:#6ee7b7;font-size:20px;font-weight:800;margin-left:4px}
+.wallet-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid #25414b}
+.wallet-meta-item span{display:block;font-size:11px;color:#93b0bd}
+.wallet-meta-item b{display:block;font-size:14px;color:#eef7f4;margin-top:2px}
+@media(max-width:520px){.wrap{padding:12px 10px 35px}.panel{padding:14px}.title{font-size:21px}.wallet-amount{font-size:27px}.actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <div class="logo">L</div>
+    <div><h1 id="brandName">LIFEON</h1><p>Real Money & Withdrawable Cash Wallet</p></div>
+  </header>
+  <main id="app"></main>
+  <div id="installArea" style="text-align:center;margin:16px 0 8px"><button id="installBtn" class="btn secondary" type="button" style="display:none">Install LIFEON App</button><p id="installHelp" class="small muted" style="margin:8px 0">To install: open this website in Chrome, tap ⋮, then choose “Install app” or “Add to Home screen”.</p></div>
+  <div class="footer">LIFEON • Real Money Wallet & Mobile-Money Payouts • Keep a backup of your data</div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+<script>
+"use strict";
+const KEY="lifeon_combined_local_v2";
+const DEFAULT_CODE="A22@2TB#";
+const AUTHORIZED_OWNER_PHONES=["0389263606","0328707164"];
+let db=null, session=null, tab="overview";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>new Intl.NumberFormat("en-US").format(Number(n)||0)+" Ar";
+const moneyNum=n=>new Intl.NumberFormat("en-US").format(Number(n)||0);
+const normPhone=p=>String(p??"").replace(/\D+/g,"");
+const uid=p=>p+"-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.remove("hidden");clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.classList.add("hidden"),2800)}
+
+function copyText(txt){
+  if(!txt)return;
+  if(navigator.clipboard?.writeText){
+    navigator.clipboard.writeText(txt).then(()=>toast("Copied: "+txt)).catch(()=>fallbackCopy(txt));
+  }else{
+    fallbackCopy(txt);
+  }
+}
+function fallbackCopy(txt){
+  const ta=document.createElement("textarea");
+  ta.value=txt;document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");toast("Copied: "+txt)}catch(e){toast("Copy failed")}
+  document.body.removeChild(ta);
+}
+
+function isApprovedOwnerPhone(input){
+  const clean=normPhone(input);
+  if(!clean)return false;
+  return AUTHORIZED_OWNER_PHONES.some(num=>clean===normPhone(num)||clean.endsWith(normPhone(num)));
+}
+
+function defaultPhotoTasks(){
+  return [
+    {id:uid("PTASK"),title:"Daily Morning Setup Photo",description:"Take a clear photo of your workspace or daily setup.",reward:2000,status:"Active"},
+    {id:uid("PTASK"),title:"Community Spot Snapshot",description:"Upload a photo showing a local landmark or clean street view.",reward:3000,status:"Active"}
+  ];
+}
+
+function blankDB(){
+  return {
+    version:3,
+    settings:{
+      name:"LIFEON",
+      inviteCode:DEFAULT_CODE,
+      phone:"0389263606",
+      support:"0389263606 / 0328707164",
+      approvedOwnerPhones:[...AUTHORIZED_OWNER_PHONES],
+      plans:[{name:"Basic",fee:20000},{name:"Standard",fee:50000},{name:"Premium",fee:100000}],
+      depositCreditPercent:10,
+      referralCreditPercent:12
+    },
+    owner:null,
+    members:[],
+    payments:[],
+    withdrawals:[],
+    transfers:[],
+    creditLedger:[],
+    photoTasks:defaultPhotoTasks(),
+    photoSubmissions:[]
+  };
+}
+
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    db=raw?JSON.parse(raw):blankDB();
+    if(!db.settings)db=blankDB();
+    db.settings.depositCreditPercent??=10;
+    db.settings.referralCreditPercent??=12;
+    db.settings.approvedOwnerPhones??=[...AUTHORIZED_OWNER_PHONES];
+    db.transfers??=[];
+    db.creditLedger??=[];
+    db.photoTasks??=defaultPhotoTasks();
+    db.photoSubmissions??=[];
+    db.members.forEach(m=>{
+      m.cashBalance=Number(m.cashBalance??m.promoCredit??0);
+      m.phoneApproved=Boolean(m.phoneApproved);
+      m.phone=m.phone||(/^\+?\d{7,15}$/.test(m.username.trim())?m.username.trim():"");
+    });
+  }catch(e){
+    db=blankDB();
+    toast("Could not read saved data. A fresh local workspace was opened.");
+  }
+  $("brandName").textContent=db.settings.name||"LIFEON";
+}
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(db));
+  $("brandName").textContent=db.settings.name||"LIFEON";
+}
+
+async function hash(v){
+  if(!crypto?.subtle)throw new Error("Secure password hashing is not available in this browser. Please open the site in Chrome.");
+  const bytes=new TextEncoder().encode(v);
+  const out=await crypto.subtle.digest("SHA-256",bytes);
+  return [...new Uint8Array(out)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+
+function statusPill(s){
+  let c=s==="Active"||s==="Approved"||s==="Sent"?"active":s==="Rejected"||s==="Paused"?"rejected":"pending";
+  return `<span class="pill ${c}">${esc(s)}</span>`;
+}
+
+function showSetup(){
+  $("app").innerHTML=`
+  <section class="panel narrow">
+    <div class="eyebrow">First-time setup</div><h2 class="title">Create your LIFEON owner account</h2>
+    <p class="muted small">Authorized owner numbers: <b>0389263606</b> and <b>0328707164</b>. Sign in with your owner username or approved mobile-money number.</p>
+    <div class="field"><label>Owner username or approved phone</label><input id="setupUser" autocomplete="username" placeholder="e.g. 0389263606 or lifeonowner"></div>
+    <div class="field"><label>Create password (at least 8 characters)</label><input id="setupPass" type="password" autocomplete="new-password"></div>
+    <div class="field"><label>Confirm password</label><input id="setupConfirm" type="password" autocomplete="new-password"></div>
+    <button class="btn" onclick="createOwner()">Create owner account</button>
+    <hr class="hr"><div class="notice">Records are saved in this browser. Always execute real mobile-money payouts directly via MVola, Orange Money, or Airtel Money.</div>
+  </section>`;
+}
+
+async function createOwner(){
+  try{
+    const u=$("setupUser").value.trim(),p=$("setupPass").value,c=$("setupConfirm").value;
+    if(!u||p.length<8||p!==c){toast("Enter a username or phone number and matching password of at least 8 characters.");return}
+    db.owner={username:u.toLowerCase(),phone:normPhone(u)||"0389263606",passwordHash:await hash(p)};
+    save();session={role:"owner"};render();
+  }catch(e){toast(e.message)}
+}
+
+function showLogin(){
+  $("app").innerHTML=`
+  <section class="panel narrow">
+    <div class="eyebrow">Welcome</div><h2 class="title">Sign in to LIFEON</h2>
+    <div class="tabs"><button class="tab active" id="ownerTab" onclick="loginMode('owner')">Owner</button><button class="tab" id="memberTab" onclick="loginMode('member')">Member</button></div>
+    <div class="field"><label>Username or phone number</label><input id="loginUser" autocomplete="username" placeholder="e.g. 0389263606 or 0328707164"></div>
+    <div class="field"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password"></div>
+    <button class="btn" style="width:100%" onclick="login()">Sign in</button>
+    <p class="small muted" style="margin-top:16px">New member? <a href="#" style="color:var(--gold2)" onclick="showRegister();return false">Create an account</a></p>
+    <div class="notice">Official owner payout numbers: <b>0389263606</b> and <b>0328707164</b>.</div>
+  </section>`;
+  window.loginRole="owner";
+}
+
+function loginMode(r){
+  window.loginRole=r;
+  $("ownerTab").classList.toggle("active",r==="owner");
+  $("memberTab").classList.toggle("active",r==="member");
+}
+
+async function login(){
+  try{
+    const u=$("loginUser").value.trim().toLowerCase(),p=$("loginPass").value,ph=await hash(p);
+    if(window.loginRole==="owner"){
+      const matchesUser=u===db.owner.username;
+      const matchesOwnerPhone=isApprovedOwnerPhone(u)&&ph===db.owner.passwordHash;
+      if((!matchesUser&&!matchesOwnerPhone)||ph!==db.owner.passwordHash){toast("Owner login details are incorrect.");return}
+      session={role:"owner",senderPhone:isApprovedOwnerPhone(u)?normPhone(u):"0389263606"};
+    }else{
+      const m=db.members.find(x=>(x.username.toLowerCase()===u||(x.phone&&normPhone(x.phone)===normPhone(u)&&normPhone(u).length>=7))&&x.passwordHash===ph);
+      if(!m){toast("Member login details are incorrect.");return}
+      session={role:"member",id:m.id};
+    }
+    render();
+  }catch(e){toast(e.message)}
+}
+
+function showRegister(){
+  $("app").innerHTML=`
+  <section class="panel narrow">
+    <div class="eyebrow">Membership registration</div><h2 class="title">Create your LIFEON account</h2>
+    <div class="field"><label>Phone number or username</label><input id="regUser" placeholder="e.g. 0341234567 or username"></div>
+    <div class="field"><label>Mobile-money phone number (MVola / Orange / Airtel)</label><input id="regPhone" placeholder="Enter your mobile-money number for withdrawals"></div>
+    <div class="field"><label>Create password (at least 8 characters)</label><input id="regPass" type="password"></div>
+    <div class="field"><label>Platform invitation code</label><input id="regCode" value="${esc(db.settings.inviteCode)}"></div>
+    <button class="btn" style="width:100%" onclick="registerMember()">Submit registration</button>
+    <p class="small muted" style="margin-top:15px"><a href="#" style="color:var(--gold2)" onclick="showLogin();return false">Back to sign in</a></p>
+    <div class="notice">Once approved by the owner, your wallet balance can be withdrawn directly to your mobile-money number.</div>
+  </section>`;
+}
+
+async function registerMember(){
+  try{
+    const u=$("regUser").value.trim();
+    const rawPhone=$("regPhone").value.trim()||(/^\+?\d{7,15}$/.test(u)?u:"");
+    const p=$("regPass").value,code=$("regCode").value.trim();
+    if(!u||p.length<8){toast("Enter a username/phone and password of at least 8 characters.");return}
+    if(code!==db.settings.inviteCode){toast("Invitation code is not valid.");return}
+    if(db.members.some(m=>m.username.toLowerCase()===u.toLowerCase())){toast("This username already exists.");return}
+    const m={
+      id:uid("MEM"),
+      username:u,
+      phone:rawPhone,
+      phoneApproved:false,
+      passwordHash:await hash(p),
+      status:"Pending",
+      plan:"Not selected",
+      joined:new Date().toLocaleString(),
+      refCode:uid("REF").replace(/-/g,"").slice(-8),
+      referredBy:null,
+      cashBalance:0,
+      notes:""
+    };
+    db.members.push(m);
+    save();
+    toast("Registration submitted. Wait for owner approval.");
+    showLogin();
+    loginMode("member");
+  }catch(e){toast(e.message)}
+}
+
+function currentMember(){return db.members.find(m=>m.id===session?.id)}
+function logout(){session=null;showLogin()}
+function render(){if(!session){if(!db.owner)showSetup();else showLogin();return}if(session.role==="owner")renderOwner();else renderMember()}
+
+function ownerNav(){
+  return `<div class="tabs">${[
+    ["overview","Overview"],
+    ["members","Members"],
+    ["transfers","Transfers"],
+    ["photos","Photo tasks"],
+    ["payments","Payments"],
+    ["withdrawals","Withdrawals"],
+    ["settings","Settings"]
+  ].map(([k,v])=>`<button class="tab ${tab===k?"active":""}" onclick="tab='${k}';renderOwner()">${v}</button>`).join("")}</div>`;
+}
+
+function renderOwner(){
+  const pending=db.members.filter(m=>m.status==="Pending").length;
+  const unapprovedPhones=db.members.filter(m=>!m.phoneApproved).length;
+  const pays=db.payments.filter(p=>p.status==="Pending").length;
+  const wds=db.withdrawals.filter(w=>w.status==="Pending").length;
+  const photoPending=db.photoSubmissions.filter(s=>s.status==="Pending").length;
+  const totalWithdrawable=db.members.reduce((sum,m)=>sum+(Number(m.cashBalance)||0),0);
+  const totalTransferred=db.transfers.filter(t=>t.status==="Sent").reduce((sum,t)=>sum+(Number(t.amount)||0),0);
+  let body="";
+
+  if(tab==="overview"){
+    body=`
+    <div class="wallet-card">
+      <div class="row">
+        <span class="wallet-badge"><span class="wallet-dot"></span> REAL MONEY • TOTAL MEMBER WITHDRAWABLE POOL</span>
+        <span class="small muted">Currency: Malagasy Ariary (Ar)</span>
+      </div>
+      <div class="wallet-amount">${moneyNum(totalWithdrawable)}<span>Ar</span></div>
+      <div class="small muted">Total verified real-money balance held across all member wallets & ready for mobile-money cashout</div>
+      <div class="wallet-meta">
+        <div class="wallet-meta-item"><span>Total Paid Out</span><b class="success">${money(totalTransferred)}</b></div>
+        <div class="wallet-meta-item"><span>Pending Cashouts</span><b>${wds} request(s)</b></div>
+        <div class="wallet-meta-item"><span>Active Members</span><b>${db.members.filter(m=>m.status==="Active").length} / ${db.members.length}</b></div>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="stat"><span>Total members</span><b>${db.members.length}</b></div>
+      <div class="stat"><span>Pending registrations</span><b>${pending}</b></div>
+      <div class="stat"><span>Unapproved phones</span><b>${unapprovedPhones}</b></div>
+      <div class="stat"><span>Pending deposits</span><b>${pays}</b></div>
+      <div class="stat"><span>Pending withdrawals</span><b>${wds}</b></div>
+      <div class="stat"><span>Pending photo tasks</span><b>${photoPending}</b></div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h3>Owner cashout & transfer controls</h3>
+      <p class="muted small">Official payout numbers: <b>0389263606</b> & <b>0328707164</b>. Verify member mobile-money numbers, credit real-money earnings, and approve cashouts.</p>
+      <div class="actions">
+        <button class="btn" onclick="tab='transfers';renderOwner()">Transfer money to members</button>
+        <button class="btn secondary" onclick="tab='withdrawals';renderOwner()">Cashout requests (${wds})</button>
+        <button class="btn secondary" onclick="tab='members';renderOwner()">Members & phones</button>
+        <button class="btn secondary" onclick="tab='payments';renderOwner()">Deposits (${pays})</button>
+        <button class="btn secondary" onclick="tab='photos';renderOwner()">Photo tasks (${photoPending})</button>
+      </div>
+    </div>`;
+  }
+
+  if(tab==="members"){
+    body=`<h3>Member accounts, verified numbers & withdrawable cash</h3>`+(db.members.length?db.members.map(m=>{
+      const refOwner=m.referredBy?db.members.find(x=>x.id===m.referredBy):null;
+      return `<div class="item">
+        <div class="row">
+          <div>
+            <div class="membername">${esc(m.username)}</div>
+            <div class="muted small">${esc(m.id)} • Mobile Money: <b>${esc(m.phone||"Not set")}</b> ${m.phoneApproved?`<span class="success">(Verified for cashout)</span>`:`<span class="dangertext">(Unverified phone)</span>`}</div>
+          </div>
+          ${statusPill(m.status)}
+        </div>
+        <div class="small muted" style="margin:8px 0">
+          Withdrawable Real Balance: <b class="success">${money(m.cashBalance||0)}</b> • Plan: ${esc(m.plan)} • Ref code: <b>${esc(m.refCode)}</b>
+          ${refOwner?` • Invited by: <b>${esc(refOwner.username)}</b>`:""}
+        </div>
+        <div class="actions">
+          ${m.status!=="Active"?`<button class="btn good smallbtn" onclick="memberStatus('${m.id}','Active')">Activate</button>`:`<button class="btn secondary smallbtn" onclick="memberStatus('${m.id}','Paused')">Pause</button>`}
+          <button class="btn ${m.phoneApproved?"secondary":"good"} smallbtn" onclick="toggleMemberPhoneApproval('${m.id}')">${m.phoneApproved?"Revoke phone":"Verify phone"}</button>
+          <button class="btn secondary smallbtn" onclick="tab='transfers';renderOwner()">Send / Add cash</button>
+          <button class="btn danger smallbtn" onclick="memberStatus('${m.id}','Rejected')">Reject</button>
+        </div>
+      </div>`;
+    }).join(""):`<div class="empty">No members registered yet.</div>`);
+  }
+
+  if(tab==="transfers"){
+    const activeMembers=db.members;
+    body=`
+    <h3>Transfer money or credit withdrawable balance</h3>
+    <div class="notice">Official owner payout numbers: <b>0389263606</b> and <b>0328707164</b>. Send real-money mobile payouts or credit withdrawable Ariary directly to a member's wallet.</div>
+    ${activeMembers.length?`
+      <div class="grid">
+        <div class="field">
+          <label>Owner sending phone number</label>
+          <select id="txOwnerPhone">
+            <option value="0389263606">0389263606</option>
+            <option value="0328707164">0328707164</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Select member</label>
+          <select id="txMember" onchange="syncMemberTransferPhone()">
+            ${activeMembers.map(m=>`<option value="${esc(m.id)}" data-phone="${esc(m.phone||"")}">${esc(m.username)} (Withdrawable: ${money(m.cashBalance||0)})</option>`).join("")}
+          </select>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="field">
+          <label>Member mobile-money number</label>
+          <input id="txTargetPhone" value="${esc(activeMembers[0]?.phone||"")}" placeholder="e.g. 0341234567">
+        </div>
+        <div class="field">
+          <label>Mobile-money network</label>
+          <select id="txProvider"><option>MVola</option><option>Orange Money</option><option>Airtel Money</option></select>
+        </div>
+        <div class="field">
+          <label>Amount (Ar)</label>
+          <input id="txAmount" type="number" min="1" placeholder="e.g. 10000">
+        </div>
+        <div class="field">
+          <label>Transaction type</label>
+          <select id="txMode">
+            <option value="send_deduct">Send mobile cashout & deduct from withdrawable balance</option>
+            <option value="send_bonus">Send direct mobile payout (keep wallet balance unchanged)</option>
+            <option value="add_balance">Credit withdrawable real money to member wallet</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Transaction reference / note (optional)</label><input id="txNote" placeholder="e.g. MVola Ref #88219 or Weekly payout"></div>
+      <button class="btn" onclick="executeOwnerTransfer()">Confirm & record transaction</button>
+    `:`<div class="empty">No members available yet. Register or add a member first.</div>`}
+
+    <hr class="hr">
+    <h3>Verify member mobile-money numbers</h3>
+    ${db.members.length?db.members.map(m=>`
+      <div class="item">
+        <div class="row">
+          <div>
+            <b>${esc(m.username)}</b> • Number: <b>${esc(m.phone||"No phone set")}</b> • Withdrawable: <b class="success">${money(m.cashBalance||0)}</b>
+          </div>
+          <span class="pill ${m.phoneApproved?"approved":"pending"}">${m.phoneApproved?"Verified for Cashout":"Needs Verification"}</span>
+        </div>
+        <div class="actions">
+          <button class="btn good smallbtn" onclick="approveMemberPhone('${m.id}',true)">Verify number</button>
+          <button class="btn secondary smallbtn" onclick="approveMemberPhone('${m.id}',false)">Unverify</button>
+        </div>
+      </div>
+    `).join(""):`<div class="empty">No member phones to review.</div>`}
+
+    <hr class="hr">
+    <h3>Cashout & transfer ledger (${db.transfers.length})</h3>
+    ${db.transfers.length?db.transfers.map(t=>`
+      <div class="item">
+        <div class="row">
+          <div><b>${esc(t.username)}</b> • <span class="success">${money(t.amount)}</span> • ${esc(t.provider)}</div>${statusPill(t.status)}
+        </div>
+        <div class="small muted">From: <b>${esc(t.fromPhone)}</b> → To: <b>${esc(t.toPhone)}</b> • ${esc(t.modeLabel)}</div>
+        <div class="small muted">${esc(t.date)}${t.note?` • Ref: ${esc(t.note)}`:""}</div>
+      </div>
+    `).join(""):`<div class="empty">No transactions recorded yet.</div>`}`;
+  }
+
+  if(tab==="photos"){
+    body=`
+    <h3>Create new paid photo task</h3>
+    <div class="grid">
+      <div class="field"><label>Task title</label><input id="ptTitle" placeholder="e.g. Morning market photo"></div>
+      <div class="field"><label>Withdrawable real-money reward (Ar)</label><input id="ptReward" type="number" min="0" value="2500"></div>
+    </div>
+    <div class="field"><label>Photo instructions for members</label><textarea id="ptDesc" placeholder="Describe what photo members need to take and submit..."></textarea></div>
+    <button class="btn" onclick="createPhotoTask()">Publish photo task</button>
+    <hr class="hr">
+    <h3>Active & configured photo tasks (${db.photoTasks.length})</h3>
+    ${db.photoTasks.length?db.photoTasks.map(t=>`
+      <div class="item">
+        <div class="row">
+          <div><b>${esc(t.title)}</b> • <span class="success">${money(t.reward)}</span></div>${statusPill(t.status)}
+        </div>
+        <div class="small muted" style="margin:6px 0">${esc(t.description||"No extra instructions.")}</div>
+        <div class="actions">
+          <button class="btn secondary smallbtn" onclick="togglePhotoTask('${t.id}')">${t.status==="Active"?"Pause task":"Activate task"}</button>
+          <button class="btn danger smallbtn" onclick="deletePhotoTask('${t.id}')">Delete task</button>
+        </div>
+      </div>
+    `).join(""):`<div class="empty">No photo tasks created yet.</div>`}
+    <hr class="hr">
+    <h3>Member photo submissions (${db.photoSubmissions.length})</h3>
+    ${db.photoSubmissions.length?db.photoSubmissions.map(s=>`
+      <div class="item">
+        <div class="row">
+          <div><b>${esc(s.username)}</b> • Task: <b>${esc(s.taskTitle)}</b> • Payout: <span class="success">${money(s.reward)}</span></div>${statusPill(s.status)}
+        </div>
+        <div class="small muted" style="margin-top:4px">${esc(s.date)}${s.note?` • Note: ${esc(s.note)}`:""}</div>
+        ${s.photoData?`<img class="photo-thumb" src="${s.photoData}" alt="Submitted photo by ${esc(s.username)}">`:""}
+        ${s.status==="Pending"?`<div class="actions">
+          <button class="btn good smallbtn" onclick="reviewPhotoSubmission('${s.id}','Approved')">Approve & credit withdrawable cash</button>
+          <button class="btn danger smallbtn" onclick="reviewPhotoSubmission('${s.id}','Rejected')">Reject</button>
+        </div>`:""}
+      </div>
+    `).join(""):`<div class="empty">No photo submissions yet.</div>`}`;
+  }
+
+  if(tab==="payments"){
+    body=`<h3>Membership deposits & plan payments</h3>`+(db.payments.length?db.payments.map(p=>`
+      <div class="item">
+        <div class="row"><b>${esc(p.username)}</b>${statusPill(p.status)}</div>
+        <div class="small muted">${esc(p.plan)} • ${money(p.amount)} • Ref: ${esc(p.reference)}</div>
+        <div class="small muted">${esc(p.date)}</div>
+        ${p.status==="Pending"?`<div class="actions">
+          <button class="btn good smallbtn" onclick="paymentStatus('${p.id}','Approved')">Confirm deposit & credit cash</button>
+          <button class="btn danger smallbtn" onclick="paymentStatus('${p.id}','Rejected')">Reject</button>
+        </div>`:""}
+      </div>
+    `).join(""):`<div class="empty">No payment submissions.</div>`);
+  }
+
+  if(tab==="withdrawals"){
+    body=`<h3>Member cashout requests</h3>`+(db.withdrawals.length?db.withdrawals.map(w=>{
+      const mem=db.members.find(m=>m.id===w.memberId);
+      return `<div class="item">
+        <div class="row"><b>${esc(w.username)}</b>${statusPill(w.status)}</div>
+        <div class="small muted">Cashout: <b class="success">${money(w.amount)}</b> • ${esc(w.method)} • Account: <b>${esc(w.account)}</b> • Wallet balance: <b>${money(mem?.cashBalance||0)}</b></div>
+        <div class="small muted">${esc(w.date)}</div>
+        ${w.status==="Pending"?`<div class="actions">
+          <button class="btn good smallbtn" onclick="withdrawStatus('${w.id}','Sent')">Send mobile money & mark paid</button>
+          <button class="btn danger smallbtn" onclick="withdrawStatus('${w.id}','Rejected')">Reject</button>
+        </div>`:""}
+      </div>`;
+    }).join(""):`<div class="empty">No withdrawal requests.</div>`)+`<div class="notice">Marking a withdrawal as <b>Sent</b> deducts the amount from the member's withdrawable balance and logs the mobile-money transfer.</div>`;
+  }
+
+  if(tab==="settings"){
+    body=`
+    <h3>Platform settings</h3>
+    <div class="field"><label>Platform name</label><input id="setName" value="${esc(db.settings.name)}"></div>
+    <div class="field">
+      <label>Platform invitation code</label>
+      <div class="row">
+        <input id="setCode" value="${esc(db.settings.inviteCode)}">
+        <button class="btn secondary smallbtn" type="button" onclick="copyText($('setCode').value)">Copy code</button>
+      </div>
+    </div>
+    <div class="field"><label>Deposit mobile-money number</label><input id="setPhone" value="${esc(db.settings.phone)}"></div>
+    <div class="field"><label>Authorized owner payout numbers</label><input id="setSupport" value="${esc(db.settings.support)}"></div>
+    <h4>Real-money bonus rates</h4>
+    <div class="grid">
+      <div class="field"><label>Plan deposit cash bonus (%)</label><input id="setDepositCredit" type="number" min="0" max="100" step="0.1" value="${Number(db.settings.depositCreditPercent)}"></div>
+      <div class="field"><label>Friend referral cash commission (%)</label><input id="setReferralCredit" type="number" min="0" max="100" step="0.1" value="${Number(db.settings.referralCreditPercent)}"></div>
+    </div>
+    <h4>Membership plans</h4>
+    ${db.settings.plans.map((p,i)=>`<div class="grid"><div class="field"><label>Plan ${i+1} name</label><input id="planName${i}" value="${esc(p.name)}"></div><div class="field"><label>Fee (Ar)</label><input id="planFee${i}" type="number" min="0" value="${Number(p.fee)||0}"></div></div>`).join("")}
+    <div class="actions">
+      <button class="btn" onclick="saveSettings()">Save settings</button>
+      <button class="btn secondary" onclick="exportBackup()">Download backup</button>
+      <button class="btn secondary" onclick="$('importFile').click()">Restore backup</button>
+      <input id="importFile" type="file" accept="application/json" class="hidden" onchange="importBackup(event)">
+    </div>`;
+  }
+
+  $("app").innerHTML=`
+  <section class="panel">
+    <div class="row">
+      <div>
+        <div class="eyebrow">Owner dashboard</div>
+        <h2 class="title">LIFEON Control Center</h2>
+        <div class="small muted">Signed in as ${esc(db.owner.username)} • Official payout lines: 0389263606 / 0328707164</div>
+      </div>
+      <button class="btn secondary smallbtn" onclick="logout()">Log out</button>
+    </div>
+    ${ownerNav()}
+    ${body}
+  </section>`;
+}
+
+function renderMember(){
+  const m=currentMember();
+  if(!m){logout();return}
+  const payRows=db.payments.filter(p=>p.memberId===m.id);
+  const wdRows=db.withdrawals.filter(w=>w.memberId===m.id);
+  const myTransfers=db.transfers.filter(t=>t.memberId===m.id);
+  const myPhotoSubs=db.photoSubmissions.filter(s=>s.memberId===m.id);
+  const activeTasks=db.photoTasks.filter(t=>t.status==="Active");
+  const friendsInvited=db.members.filter(x=>x.referredBy===m.id).length;
+  const refPct=Number(db.settings.referralCreditPercent??12);
+  const bal=Number(m.cashBalance||0);
+  const totalWithdrawn=wdRows.filter(w=>w.status==="Sent").reduce((s,w)=>s+(Number(w.amount)||0),0);
+  const pendingWithdrawAmount=wdRows.filter(w=>w.status==="Pending").reduce((s,w)=>s+(Number(w.amount)||0),0);
+  const canWithdraw=m.status==="Active"&&bal>=1000;
+
+  $("app").innerHTML=`
+  <section class="panel">
+    <div class="row">
+      <div>
+        <div class="eyebrow">Real Money Wallet</div>
+        <h2 class="title">Welcome, ${esc(m.username)}</h2>
+        <div class="small muted">ID: ${esc(m.id)} • Payout Number: <b>${esc(m.phone||"Not set")}</b> ${m.phoneApproved?`<span class="success">(Verified for Mobile Money)</span>`:`<span class="muted">(Pending number verification)</span>`}</div>
+      </div>
+      <button class="btn secondary smallbtn" onclick="logout()">Log out</button>
+    </div>
+
+    <div class="wallet-card">
+      <div class="row">
+        <span class="wallet-badge"><span class="wallet-dot"></span> REAL MONEY • 100% WITHDRAWABLE BALANCE</span>
+        ${statusPill(m.status)}
+      </div>
+      <div class="wallet-amount">${moneyNum(bal)}<span>Ar</span></div>
+      <div class="small muted">Available for immediate mobile-money withdrawal to MVola, Orange Money, or Airtel Money (Min. 1,000 Ar)</div>
+      <div class="wallet-meta">
+        <div class="wallet-meta-item"><span>Withdrawable Now</span><b class="success">${money(bal)}</b></div>
+        <div class="wallet-meta-item"><span>Pending Cashout</span><b>${money(pendingWithdrawAmount)}</b></div>
+        <div class="wallet-meta-item"><span>Total Cashed Out</span><b>${money(totalWithdrawn)}</b></div>
+        <div class="wallet-meta-item"><span>Active Plan & Team</span><b>${esc(m.plan)} (${friendsInvited} invited)</b></div>
+      </div>
+      ${m.status==="Active"?`
+      <div class="actions" style="margin-top:14px">
+        <button class="btn" onclick="$('wdSection').scrollIntoView({behavior:'smooth'});$('wdAmount')?.focus()">Withdraw Cash Now</button>
+        <button class="btn secondary" onclick="$('depositSection').scrollIntoView({behavior:'smooth'})">Upgrade / Deposit</button>
+      </div>`:""}
+    </div>
+
+    <div class="item">
+      <b>Your personal referral code (${refPct}% real-money commission)</b>
+      <div class="linkbox" style="margin-top:6px" onclick="copyText('${esc(m.refCode)}')" title="Click to copy">${esc(m.refCode)}</div>
+      <div class="actions" style="margin-top:8px">
+        <button class="btn secondary smallbtn" type="button" onclick="copyText('${esc(m.refCode)}')">Copy referral code</button>
+      </div>
+    </div>
+
+    ${m.status!=="Active"?`
+      <div class="notice" style="margin:12px 0">
+        Your account status is currently <b>${esc(m.status)}</b>. Submit a plan payment below or wait for owner activation to unlock mobile-money withdrawals and paid photo tasks.
+      </div>
+    `:""}
+
+    <hr class="hr" id="wdSection">
+    <h3>Withdraw real money to Mobile Money</h3>
+    ${m.status==="Active"?`
+      <div class="notice">Minimum withdrawal: <b>1,000 Ar</b>. Payouts are sent directly to your mobile-money number from official LIFEON numbers (<b>0389263606</b> / <b>0328707164</b>).</div>
+      <div class="grid">
+        <div class="field">
+          <label>Withdrawal amount (Ar) — Available: ${money(bal)}</label>
+          <input id="wdAmount" type="number" min="1000" max="${bal}" placeholder="e.g. ${bal>=5000?5000:1000}">
+        </div>
+        <div class="field">
+          <label>Mobile-money provider</label>
+          <select id="wdMethod"><option>MVola</option><option>Orange Money</option><option>Airtel Money</option></select>
+        </div>
+        <div class="field">
+          <label>Receiving phone number</label>
+          <input id="wdAccount" value="${esc(m.phone||"")}" placeholder="e.g. 0341234567">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" ${canWithdraw?"":"disabled"} onclick="requestWithdrawal()">Request mobile-money cashout</button>
+        ${bal>=1000?`<button class="btn secondary" type="button" onclick="$('wdAmount').value=${bal}">Withdraw full balance (${money(bal)})</button>`:""}
+      </div>
+    `:`<div class="empty">Activate your membership account to enable mobile-money withdrawals.</div>`}
+
+    ${wdRows.length?`
+      <h4 style="margin-top:16px">Your withdrawal requests (${wdRows.length})</h4>
+      ${wdRows.map(w=>`
+        <div class="item">
+          <div class="row"><div><b>${money(w.amount)}</b> • ${esc(w.method)} (${esc(w.account)})</div>${statusPill(w.status)}</div>
+          <div class="small muted">${esc(w.date)}</div>
+        </div>
+      `).join("")}
+    `:""}
+
+    ${m.status==="Active"?`
+      <hr class="hr">
+      <h3>Earn real money — Paid photo tasks</h3>
+      ${activeTasks.length?`
+        <div class="field">
+          <label>Select a photo task</label>
+          <select id="photoTaskSelect">
+            ${activeTasks.map(t=>`<option value="${esc(t.id)}">${esc(t.title)} — +${money(t.reward)} withdrawable cash</option>`).join("")}
+          </select>
+        </div>
+        ${activeTasks.map(t=>`<div class="item small"><div class="row"><b>${esc(t.title)}</b><span class="success">+${money(t.reward)}</span></div><div class="muted" style="margin-top:4px">${esc(t.description||"")}</div></div>`).join("")}
+        <div class="grid">
+          <div class="field">
+            <label>Upload or take photo</label>
+            <input id="photoFile" type="file" accept="image/*" capture="environment">
+          </div>
+          <div class="field">
+            <label>Caption / location note (optional)</label>
+            <input id="photoNote" placeholder="e.g. Taken this morning at workspace">
+          </div>
+        </div>
+        <button class="btn" onclick="submitPhotoTask()">Submit photo for cash reward</button>
+      `:`<div class="empty">No active photo tasks right now. Check back soon.</div>`}
+
+      ${myPhotoSubs.length?`
+        <h4 style="margin-top:16px">Your photo submissions (${myPhotoSubs.length})</h4>
+        ${myPhotoSubs.map(s=>`
+          <div class="item">
+            <div class="row"><div><b>${esc(s.taskTitle)}</b> • <span class="success">+${money(s.reward)}</span></div>${statusPill(s.status)}</div>
+            <div class="small muted">${esc(s.date)}${s.note?` • ${esc(s.note)}`:""}</div>
+          </div>
+        `).join("")}
+      `:""}
+    `:""}
+
+    <hr class="hr" id="depositSection">
+    <h3>Membership plans & deposits</h3>
+    <div class="notice">Send your membership deposit via mobile money to <b>${esc(db.settings.phone)}</b>, then submit the transaction reference below. Approved deposits earn a <b>${Number(db.settings.depositCreditPercent||10)}%</b> instant withdrawable cash bonus!</div>
+    <div class="grid">
+      <div class="field">
+        <label>Select plan</label>
+        <select id="payPlan">
+          ${db.settings.plans.map(p=>`<option value="${esc(p.name)}" data-fee="${Number(p.fee)||0}">${esc(p.name)} — ${money(p.fee)}</option>`).join("")}
+        </select>
+      </div>
+      <div class="field">
+        <label>Mobile-money transaction reference</label>
+        <input id="payRef" placeholder="e.g. MVola Ref #12345678">
+      </div>
+    </div>
+    <button class="btn" onclick="submitPayment()">Submit deposit confirmation</button>
+
+    ${payRows.length?`
+      <h4 style="margin-top:16px">Your deposit history (${payRows.length})</h4>
+      ${payRows.map(p=>`
+        <div class="item">
+          <div class="row"><div><b>${esc(p.plan)}</b> • ${money(p.amount)}</div>${statusPill(p.status)}</div>
+          <div class="small muted">Ref: ${esc(p.reference)} • ${esc(p.date)}</div>
+        </div>
+      `).join("")}
+    `:""}
+
+    ${myTransfers.length?`
+      <hr class="hr">
+      <h3>Incoming payouts & wallet credits (${myTransfers.length})</h3>
+      ${myTransfers.map(t=>`
+        <div class="item">
+          <div class="row"><div><b class="success">${money(t.amount)}</b> • ${esc(t.provider)}</div>${statusPill(t.status)}</div>
+          <div class="small muted">${esc(t.modeLabel)} • To: ${esc(t.toPhone)} • ${esc(t.date)}</div>
+        </div>
+      `).join("")}
+    `:""}
+  </section>`;
+}
+
+/* ================= OWNER & MEMBER ACTIONS ================= */
+
+function memberStatus(id,status){
+  const m=db.members.find(x=>x.id===id);if(!m)return;
+  m.status=status;
+  if(status==="Active")m.phoneApproved=true;
+  save();renderOwner();toast(`Member ${m.username} marked as ${status}.`);
+}
+
+function toggleMemberPhoneApproval(id){
+  const m=db.members.find(x=>x.id===id);if(!m)return;
+  m.phoneApproved=!m.phoneApproved;
+  save();renderOwner();toast(m.phoneApproved?"Member phone verified for cashout.":"Phone verification revoked.");
+}
+
+function approveMemberPhone(id,flag){
+  const m=db.members.find(x=>x.id===id);if(!m)return;
+  m.phoneApproved=Boolean(flag);
+  save();renderOwner();toast(flag?"Phone verified for transfers.":"Phone verification removed.");
+}
+
+function syncMemberTransferPhone(){
+  const sel=$("txMember");if(!sel)return;
+  const opt=sel.options[sel.selectedIndex];
+  if(opt&&$("txTargetPhone"))$("txTargetPhone").value=opt.dataset.phone||"";
+}
+
+function executeOwnerTransfer(){
+  const fromPhone=$("txOwnerPhone")?.value||"0389263606";
+  const memberId=$("txMember")?.value;
+  const toPhone=$("txTargetPhone")?.value.trim()||"";
+  const provider=$("txProvider")?.value||"MVola";
+  const amount=Math.floor(Number($("txAmount")?.value)||0);
+  const mode=$("txMode")?.value||"send_deduct";
+  const note=$("txNote")?.value.trim()||"";
+  const m=db.members.find(x=>x.id===memberId);
+
+  if(!m){toast("Select a valid member.");return}
+  if(amount<=0){toast("Enter a valid amount greater than 0 Ar.");return}
+  if(mode!=="add_balance"&&!toPhone){toast("Enter the member's mobile-money phone number.");return}
+
+  let modeLabel="";
+  if(mode==="send_deduct"){
+    if((Number(m.cashBalance)||0)<amount){toast("Member's withdrawable balance is lower than this payout amount.");return}
+    m.cashBalance=Number(m.cashBalance||0)-amount;
+    modeLabel="Mobile cashout sent (deducted from wallet)";
+  }else if(mode==="send_bonus"){
+    modeLabel="Direct mobile-money payout";
+  }else{
+    m.cashBalance=Number(m.cashBalance||0)+amount;
+    modeLabel="Real-money credit added to withdrawable wallet";
+  }
+
+  db.transfers.unshift({
+    id:uid("TX"),
+    memberId:m.id,
+    username:m.username,
+    fromPhone,
+    toPhone:toPhone||m.phone||"Wallet",
+    provider,
+    amount,
+    mode,
+    modeLabel,
+    note,
+    status:"Sent",
+    date:new Date().toLocaleString()
+  });
+
+  save();renderOwner();toast(`Recorded ${money(amount)} for ${m.username}.`);
+}
+
+function createPhotoTask(){
+  const title=$("ptTitle")?.value.trim();
+  const reward=Math.floor(Number($("ptReward")?.value)||0);
+  const description=$("ptDesc")?.value.trim()||"";
+  if(!title||reward<=0){toast("Enter a task title and cash reward greater than 0 Ar.");return}
+  db.photoTasks.unshift({id:uid("PTASK"),title,description,reward,status:"Active"});
+  save();renderOwner();toast("Paid photo task published.");
+}
+
+function togglePhotoTask(id){
+  const t=db.photoTasks.find(x=>x.id===id);if(!t)return;
+  t.status=t.status==="Active"?"Paused":"Active";
+  save();renderOwner();toast(`Task ${t.status.toLowerCase()}.`);
+}
+
+function deletePhotoTask(id){
+  if(!confirm("Delete this photo task?"))return;
+  db.photoTasks=db.photoTasks.filter(x=>x.id!==id);
+  save();renderOwner();toast("Photo task deleted.");
+}
+
+function reviewPhotoSubmission(id,status){
+  const s=db.photoSubmissions.find(x=>x.id===id);if(!s||s.status!=="Pending")return;
+  s.status=status;
+  if(status==="Approved"){
+    const m=db.members.find(x=>x.id===s.memberId);
+    if(m){
+      m.cashBalance=Number(m.cashBalance||0)+Number(s.reward||0);
+      db.transfers.unshift({
+        id:uid("TX"),
+        memberId:m.id,
+        username:m.username,
+        fromPhone:"LIFEON Rewards",
+        toPhone:m.phone||"Wallet",
+        provider:"Wallet Credit",
+        amount:Number(s.reward||0),
+        mode:"add_balance",
+        modeLabel:`Photo task reward (${s.taskTitle})`,
+        note:s.id,
+        status:"Sent",
+        date:new Date().toLocaleString()
+      });
+    }
+  }
+  save();renderOwner();toast(status==="Approved"?`Approved & credited ${money(s.reward)} to withdrawable wallet.`:"Submission rejected.");
+}
+
+function submitPhotoTask(){
+  const m=currentMember();if(!m)return;
+  const taskId=$("photoTaskSelect")?.value;
+  const task=db.photoTasks.find(t=>t.id===taskId);
+  const file=$("photoFile")?.files?.[0];
+  const note=$("photoNote")?.value.trim()||"";
+  if(!task){toast("Select a photo task.");return}
+  if(!file){toast("Please choose or take a photo first.");return}
+
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    db.photoSubmissions.unshift({
+      id:uid("PSUB"),
+      memberId:m.id,
+      username:m.username,
+      taskId:task.id,
+      taskTitle:task.title,
+      reward:Number(task.reward)||0,
+      note,
+      photoData:ev.target.result,
+      status:"Pending",
+      date:new Date().toLocaleString()
+    });
+    save();renderMember();toast("Photo submitted! Cash reward will be added to your withdrawable balance once approved.");
+  };
+  reader.readAsDataURL(file);
+}
+
+function submitPayment(){
+  const m=currentMember();if(!m)return;
+  const sel=$("payPlan");
+  const plan=sel?.value||"Basic";
+  const amount=Number(sel?.options[sel.selectedIndex]?.dataset.fee||0);
+  const reference=$("payRef")?.value.trim()||"";
+  if(!reference){toast("Enter your mobile-money transaction reference.");return}
+  db.payments.unshift({
+    id:uid("PAY"),
+    memberId:m.id,
+    username:m.username,
+    plan,
+    amount,
+    reference,
+    status:"Pending",
+    date:new Date().toLocaleString()
+  });
+  save();renderMember();toast("Deposit submitted! Awaiting owner confirmation.");
+}
+
+function paymentStatus(id,status){
+  const p=db.payments.find(x=>x.id===id);if(!p||p.status!=="Pending")return;
+  p.status=status;
+  if(status==="Approved"){
+    const m=db.members.find(x=>x.id===p.memberId);
+    if(m){
+      m.status="Active";
+      m.plan=p.plan;
+      m.phoneApproved=true;
+      const bonusPct=Number(db.settings.depositCreditPercent||0);
+      const bonus=Math.round((Number(p.amount)||0)*(bonusPct/100));
+      if(bonus>0){
+        m.cashBalance=Number(m.cashBalance||0)+bonus;
+        db.transfers.unshift({
+          id:uid("TX"),
+          memberId:m.id,
+          username:m.username,
+          fromPhone:"LIFEON Bonus",
+          toPhone:m.phone||"Wallet",
+          provider:"Wallet Credit",
+          amount:bonus,
+          mode:"add_balance",
+          modeLabel:`Plan activation cash bonus (${bonusPct}%)`,
+          note:p.reference,
+          status:"Sent",
+          date:new Date().toLocaleString()
+        });
+      }
+      if(m.referredBy){
+        const refOwner=db.members.find(x=>x.id===m.referredBy);
+        const refPct=Number(db.settings.referralCreditPercent||0);
+        const refBonus=Math.round((Number(p.amount)||0)*(refPct/100));
+        if(refOwner&&refBonus>0){
+          refOwner.cashBalance=Number(refOwner.cashBalance||0)+refBonus;
+          db.transfers.unshift({
+            id:uid("TX"),
+            memberId:refOwner.id,
+            username:refOwner.username,
+            fromPhone:"LIFEON Referral",
+            toPhone:refOwner.phone||"Wallet",
+            provider:"Wallet Credit",
+            amount:refBonus,
+            mode:"add_balance",
+            modeLabel:`Referral commission from ${m.username} (${refPct}%)`,
+            note:p.id,
+            status:"Sent",
+            date:new Date().toLocaleString()
+          });
+        }
+      }
+    }
+  }
+  save();renderOwner();toast(status==="Approved"?"Deposit confirmed & member activated.":"Deposit rejected.");
+}
+
+function requestWithdrawal(){
+  const m=currentMember();if(!m)return;
+  const amount=Math.floor(Number($("wdAmount")?.value)||0);
+  const method=$("wdMethod")?.value||"MVola";
+  const account=$("wdAccount")?.value.trim()||"";
+  const bal=Number(m.cashBalance||0);
+  if(m.status!=="Active"){toast("Your account must be Active to withdraw.");return}
+  if(amount<1000){toast("Minimum withdrawal amount is 1,000 Ar.");return}
+  if(amount>bal){toast("Amount exceeds your withdrawable cash balance.");return}
+  if(!account){toast("Enter your mobile-money receiving phone number.");return}
+
+  db.withdrawals.unshift({
+    id:uid("WD"),
+    memberId:m.id,
+    username:m.username,
+    amount,
+    method,
+    account,
+    status:"Pending",
+    date:new Date().toLocaleString()
+  });
+  save();renderMember();toast(`Cashout request for ${money(amount)} submitted!`);
+}
+
+function withdrawStatus(id,status){
+  const w=db.withdrawals.find(x=>x.id===id);if(!w||w.status!=="Pending")return;
+  const m=db.members.find(x=>x.id===w.memberId);
+  if(status==="Sent"){
+    if(!m||(Number(m.cashBalance)||0)<Number(w.amount)){
+      toast("Cannot complete payout: member balance is insufficient.");return;
+    }
+    m.cashBalance=Number(m.cashBalance||0)-Number(w.amount);
+    w.status="Sent";
+    db.transfers.unshift({
+      id:uid("TX"),
+      memberId:m.id,
+      username:m.username,
+      fromPhone:session?.senderPhone||"0389263606",
+      toPhone:w.account,
+      provider:w.method,
+      amount:Number(w.amount),
+      mode:"send_deduct",
+      modeLabel:"Member mobile-money withdrawal payout",
+      note:w.id,
+      status:"Sent",
+      date:new Date().toLocaleString()
+    });
+    save();renderOwner();toast(`Sent ${money(w.amount)} & deducted from ${m.username}'s withdrawable balance.`);
+  }else{
+    w.status="Rejected";
+    save();renderOwner();toast("Withdrawal request rejected.");
+  }
+}
+
+function saveSettings(){
+  db.settings.name=$("setName")?.value.trim()||"LIFEON";
+  db.settings.inviteCode=$("setCode")?.value.trim()||DEFAULT_CODE;
+  db.settings.phone=$("setPhone")?.value.trim()||"0389263606";
+  db.settings.support=$("setSupport")?.value.trim()||"0389263606 / 0328707164";
+  db.settings.depositCreditPercent=Math.max(0,Number($("setDepositCredit")?.value)||0);
+  db.settings.referralCreditPercent=Math.max(0,Number($("setReferralCredit")?.value)||0);
+  db.settings.plans.forEach((p,i)=>{
+    const n=$("planName"+i)?.value.trim();
+    const f=Math.max(0,Number($("planFee"+i)?.value)||0);
+    if(n)p.name=n;
+    p.fee=f;
+  });
+  save();renderOwner();toast("Settings saved.");
+}
+
+function exportBackup(){
+  const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=`lifeon-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  toast("Backup downloaded.");
+}
+
+function importBackup(ev){
+  const file=ev.target.files?.[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=function(e){
+    try{
+      const parsed=JSON.parse(e.target.result);
+      if(!parsed.settings)throw new Error("Invalid backup file.");
+      db=parsed;save();renderOwner();toast("Backup restored successfully.");
+    }catch(err){toast("Could not restore backup: "+err.message)}
+  };
+  r.readAsText(file);
+}
+
+load();
+render();
+</script>
+<script>
+// PWA setup: installation requires this site to be hosted on HTTPS (or localhost).
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(console.error));
+}
+let lifeonInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault(); lifeonInstallPrompt = event;
+  const btn = document.getElementById('installBtn'); if (btn) btn.style.display = 'inline-block';
+});
+document.getElementById('installBtn')?.addEventListener('click', async () => {
+  if (!lifeonInstallPrompt) return;
+  lifeonInstallPrompt.prompt();
+  await lifeonInstallPrompt.userChoice;
+  lifeonInstallPrompt = null;
+  const btn = document.getElementById('installBtn'); if (btn) btn.style.display = 'none';
+});
+window.addEventListener('appinstalled', () => {
+  const help = document.getElementById('installHelp'); if (help) help.textContent = 'LIFEON has been installed on this device.';
+});
+</script>
+</body>
+</html>
